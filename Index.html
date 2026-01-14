@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Tools A–Z | Premium Access</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{margin:0;font-family:Arial;background:#f4f6fb}
+header{background:#4f46e5;color:#fff;padding:20px;text-align:center}
+.container{max-width:1100px;margin:auto;padding:20px}
+.hidden{display:none}
+input,button{
+  padding:10px;font-size:15px;border-radius:6px;border:1px solid #ccc
+}
+button{background:#4f46e5;color:#fff;border:none;cursor:pointer}
+.card{
+  background:#fff;padding:15px;margin:10px 0;border-radius:8px;
+  box-shadow:0 5px 15px rgba(0,0,0,.1)
+}
+.section h2{border-left:5px solid #4f46e5;padding-left:10px}
+footer{text-align:center;color:#666;padding:10px}
+small{color:#555}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🤖 AI Tools A–Z (Premium)</h1>
+  <p>₹1000 / Month • 7 Days Free Trial</p>
+</header>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="loginBox" class="card">
+  <h3>🔐 Login</h3>
+  <input id="uid" placeholder="User ID"><br><br>
+  <input id="pass" placeholder="Password"><br><br>
+  <button onclick="login()">Login</button>
+  <p><small>Free Trial: 7 days | Premium: ₹1000/month</small></p>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden">
+
+<div class="card">
+  <b>User ID:</b> <span id="showId"></span><br>
+  <b>Valid Till:</b> <span id="validTill"></span><br><br>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<input id="search" placeholder="🔍 Search AI Tool">
+
+<div id="tools"></div>
+
+</div>
+
+</div>
+
+<footer>© 2026 AI Tools Platform</footer>
+
+<script>
+// ================= CONFIG =================
+const MASTER_PASSWORD = "kidsouTube123@&098764rrs&Raju";
+const TRIAL_DAYS = 7;
+
+// ================= TOOLS DATA =================
+const tools = [
+{name:"Adobe Firefly",desc:"AI Image & Design"},
+{name:"AutoGPT",desc:"Autonomous AI Agent"},
+{name:"AssemblyAI",desc:"Speech to Text"},
+{name:"AIVA",desc:"Music Generator"},
+{name:"Alethea AI",desc:"Animated Avatar"},
+{name:"Answerly AI",desc:"Q&A AI"},
+{name:"Artbreeder",desc:"Image Creation"},
+{name:"AI Dungeon",desc:"Story Gaming"},
+{name:"Astria",desc:"Text to Image"},
+{name:"Bard / Gemini",desc:"Chatbot"},
+{name:"BlueWillow",desc:"Image Generator"},
+{name:"Beautiful.ai",desc:"Presentation"},
+{name:"Boomy",desc:"Music Creation"},
+{name:"BrainPod AI",desc:"Content Creator"},
+{name:"ChatGPT",desc:"Text & Code"},
+{name:"Canva AI",desc:"Design AI"},
+{name:"Copilot",desc:"Coding Assistant"},
+{name:"CapCut AI",desc:"Video Editing"},
+{name:"Character.ai",desc:"AI Characters"},
+{name:"DALL·E",desc:"AI Image"},
+{name:"Descript",desc:"Video Editing"},
+{name:"Durable AI",desc:"Website Builder"},
+{name:"DeepL Write",desc:"Writing AI"},
+{name:"ElevenLabs",desc:"Voice AI"},
+{name:"Elicit",desc:"Research AI"},
+{name:"Eightify",desc:"YouTube Summary"},
+{name:"Endel",desc:"Focus Music"},
+{name:"Fireflies.ai",desc:"Meeting Notes"},
+{name:"Fliki",desc:"Text to Video"},
+{name:"Fotor AI",desc:"Photo Edit"},
+{name:"Figma AI",desc:"UI UX Design"}
+];
+
+// ================= LOGIN =================
+function login(){
+  const id = uid.value.trim();
+  const pw = pass.value.trim();
+  if(!id || !pw) return alert("Fill all fields");
+
+  let users = JSON.parse(localStorage.getItem("users")||"{}");
+  let now = Date.now();
+
+  // MASTER PASSWORD → lifetime access
+  if(pw === MASTER_PASSWORD){
+    users[id] = {validTill: now + 1000*60*60*24*365*10};
+  }
+  // new user → free trial
+  else if(!users[id]){
+    users[id] = {validTill: now + TRIAL_DAYS*24*60*60*1000};
+  }
+
+  localStorage.setItem("users",JSON.stringify(users));
+  localStorage.setItem("currentUser",id);
+  checkAccess();
+}
+
+// ================= ACCESS CHECK =================
+function checkAccess(){
+  const id = localStorage.getItem("currentUser");
+  if(!id) return;
+
+  const users = JSON.parse(localStorage.getItem("users"));
+  if(users[id].validTill < Date.now()){
+    alert("Access expired");
+    logout(); return;
+  }
+
+  loginBox.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  showId.innerText = id;
+  validTill.innerText = new Date(users[id].validTill).toDateString();
+  renderTools(tools);
+}
+
+// ================= TOOLS RENDER =================
+function renderTools(list){
+  const out = document.getElementById("tools");
+  out.innerHTML="";
+  const groups={};
+
+  list.forEach(t=>{
+    const l=t.name[0].toUpperCase();
+    if(!groups[l])groups[l]=[];
+    groups[l].push(t);
+  });
+
+  Object.keys(groups).sort().forEach(l=>{
+    out.innerHTML+=`<div class="section"><h2>${l}</h2></div>`;
+    groups[l].forEach(t=>{
+      out.innerHTML+=`<div class="card"><b>${t.name}</b><br>${t.desc}</div>`;
+    });
+  });
+}
+
+// ================= SEARCH =================
+search?.addEventListener("input",e=>{
+  const v=e.target.value.toLowerCase();
+  renderTools(tools.filter(t=>t.name.toLowerCase().includes(v)));
+});
+
+// ================= LOGOUT =================
+function logout(){
+  localStorage.removeItem("currentUser");
+  location.reload();
+}
+
+checkAccess();
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tools A–Z Auto Generator</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#f4f6fb;
+}
+header{
+  background:#4f46e5;
+  color:#fff;
+  padding:25px;
+  text-align:center;
+}
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
+}
+input{
+  width:100%;
+  padding:12px;
+  font-size:16px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  margin-bottom:20px;
+}
+.section{
+  margin-top:35px;
+}
+.section h2{
+  border-left:5px solid #4f46e5;
+  padding-left:10px;
+}
+.card{
+  background:#fff;
+  padding:15px;
+  margin:10px 0;
+  border-radius:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+.card b{
+  font-size:18px;
+}
+footer{
+  text-align:center;
+  padding:15px;
+  color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🤖 AI Tools A–Z (Auto Generated)</h1>
+  <p>Data डालो → Website खुद बने</p>
+</header>
+
+<div class="container">
+  <input type="text" id="search" placeholder="🔍 AI Tool खोजो...">
+  <div id="output"></div>
+</div>
+
+<footer>
+© 2026 • Auto AI Directory • Smart Build 🚀
+</footer>
+
+<script>
+// 🔥 सिर्फ यहाँ tools add करो
+const tools = [
+ {name:"Adobe Firefly", cat:"AI Image & Design", desc:"AI इमेज और डिजाइन टूल"},
+ {name:"AutoGPT", cat:"Autonomous Agent", desc:"खुद से काम करने वाला AI"},
+ {name:"AssemblyAI", cat:"Speech to Text", desc:"स्पीच को टेक्स्ट में बदले"},
+ {name:"AIVA", cat:"Music Generator", desc:"AI म्यूजिक जेनरेटर"},
+ {name:"Alethea AI", cat:"Animated Avatar", desc:"AI एनिमेटेड अवतार"},
+ {name:"Answerly AI", cat:"Q&A AI", desc:"प्रश्न-उत्तर AI"},
+ {name:"Artbreeder", cat:"Image Creation", desc:"फेस और इमेज जनरेशन"},
+ {name:"AI Dungeon", cat:"Story Gaming", desc:"AI स्टोरी गेम"},
+ {name:"Astria", cat:"Text to Image", desc:"हाई क्वालिटी AI इमेज"},
+ {name:"Bard / Gemini", cat:"Chatbot", desc:"Google AI चैटबोट"},
+ {name:"BlueWillow", cat:"Image Generator", desc:"AI इमेज जेनरेटर"},
+ {name:"ChatGPT", cat:"Text & Code", desc:"टेक्स्ट, कोड, आइडिया"},
+ {name:"DALL·E", cat:"Image Generator", desc:"टेक्स्ट से AI इमेज"},
+ {name:"Descript", cat:"Video Editing", desc:"वीडियो/ऑडियो एडिट"},
+ {name:"Durable AI", cat:"Website Builder", desc:"मिनटों में वेबसाइट"},
+ {name:"ElevenLabs", cat:"Voice AI", desc:"रियलिस्टिक AI आवाज"},
+ {name:"Fliki", cat:"Text to Video", desc:"टेक्स्ट से वीडियो"},
+ {name:"Figma AI", cat:"UI/UX", desc:"डिजाइन AI प्लगइन"}
+];
+
+// 🔤 A–Z grouping
+function render(data){
+  const out = document.getElementById("output");
+  out.innerHTML = "";
+  const groups = {};
+
+  data.forEach(t=>{
+    const letter = t.name[0].toUpperCase();
+    if(!groups[letter]) groups[letter]=[];
+    groups[letter].push(t);
+  });
+
+  Object.keys(groups).sort().forEach(letter=>{
+    const sec = document.createElement("div");
+    sec.className="section";
+    sec.innerHTML = `<h2>🔤 ${letter}</h2>`;
+    groups[letter].forEach(t=>{
+      sec.innerHTML += `
+        <div class="card">
+          <b>${t.name}</b><br>
+          <small>${t.cat}</small><br>
+          ${t.desc}
+        </div>`;
+    });
+    out.appendChild(sec);
+  });
+}
+
+render(tools);
+
+// 🔍 Search
+document.getElementById("search").addEventListener("input",e=>{
+  const v = e.target.value.toLowerCase();
+  render(tools.filter(t=>t.name.toLowerCase().includes(v)));
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tools A–Z | Free AI Tools Website</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#f4f6fb;
+  color:#111;
+}
+
+header{
+  background:#4f46e5;
+  color:white;
+  padding:25px;
+  text-align:center;
+}
+
+header h1{
+  margin:0;
+}
+
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
+}
+
+.search{
+  margin-bottom:20px;
+}
+
+.search input{
+  width:100%;
+  padding:12px;
+  font-size:16px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+h2{
+  margin-top:40px;
+  border-left:5px solid #4f46e5;
+  padding-left:10px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:white;
+  margin-top:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+th,td{
+  padding:12px;
+  border-bottom:1px solid #ddd;
+  text-align:left;
+}
+
+th{
+  background:#eef2ff;
+}
+
+tr:hover{
+  background:#f1f5f9;
+}
+
+footer{
+  text-align:center;
+  padding:15px;
+  color:#666;
+  font-size:14px;
+}
+
+@media(max-width:600px){
+  table,thead,tbody,tr,td,th{
+    display:block;
+  }
+  th{display:none;}
+  td{padding:10px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🤖 AI Tools Directory (A–Z)</h1>
+  <p>Free AI Tools List – Hindi + English</p>
+</header>
+
+<div class="container">
+
+<div class="search">
+  <input type="text" id="searchBox" placeholder="🔍 AI Tool खोजो...">
+</div>
+
+<h2>🔤 A – C</h2>
+<table>
+<thead>
+<tr>
+<th>Tool Name</th>
+<th>Category</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody class="data">
+<tr><td>Adobe Firefly</td><td>AI Image & Design</td><td>AI इमेज और डिजाइन टूल</td></tr>
+<tr><td>AutoGPT</td><td>Autonomous Agent</td><td>खुद से काम करने वाला AI</td></tr>
+<tr><td>AssemblyAI</td><td>Speech to Text</td><td>स्पीच को टेक्स्ट में बदले</td></tr>
+<tr><td>AIVA</td><td>Music Generator</td><td>AI म्यूजिक जेनरेटर</td></tr>
+<tr><td>Alethea AI</td><td>Animated Avatar</td><td>AI एनिमेटेड अवतार</td></tr>
+<tr><td>Answerly AI</td><td>Q&A AI</td><td>प्रश्न उत्तर AI</td></tr>
+<tr><td>Artbreeder</td><td>Image Creation</td><td>फेस और इमेज जनरेशन</td></tr>
+<tr><td>AI Dungeon</td><td>Story Gaming</td><td>AI स्टोरी गेम</td></tr>
+<tr><td>Astria</td><td>Text to Image</td><td>हाई क्वालिटी AI इमेज</td></tr>
+<tr><td>Bard / Gemini</td><td>Chatbot</td><td>Google AI चैटबोट</td></tr>
+<tr><td>BlueWillow</td><td>Image Generator</td><td>AI इमेज जेनरेटर</td></tr>
+<tr><td>Beautiful.ai</td><td>Presentation</td><td>AI प्रेज़ेंटेशन टूल</td></tr>
+<tr><td>Boomy</td><td>Music Creation</td><td>AI म्यूजिक क्रिएशन</td></tr>
+<tr><td>BrainPod AI</td><td>Content Creator</td><td>AI कंटेंट जनरेटर</td></tr>
+<tr><td>ChatGPT</td><td>Text & Code</td><td>टेक्स्ट, कोड, आइडिया</td></tr>
+<tr><td>Canva AI</td><td>Design AI</td><td>डिजाइन + इमेज AI</td></tr>
+<tr><td>Copilot</td><td>Coding Assistant</td><td>AI कोडिंग हेल्पर</td></tr>
+<tr><td>CapCut AI</td><td>Video Editing</td><td>AI वीडियो एडिटिंग</td></tr>
+<tr><td>Character.ai</td><td>AI Characters</td><td>AI कैरेक्टर चैट</td></tr>
+</tbody>
+</table>
+
+<h2>🔤 D</h2>
+<ul>
+<li><b>DALL·E</b> – टेक्स्ट से AI इमेज</li>
+<li><b>Descript</b> – वीडियो/ऑडियो एडिटिंग</li>
+<li><b>Durable AI</b> – मिनटों में वेबसाइट</li>
+<li><b>DeepL Write</b> – इंग्लिश सुधार AI</li>
+</ul>
+
+<h2>🔤 E</h2>
+<ul>
+<li><b>ElevenLabs</b> – रियलिस्टिक AI आवाज</li>
+<li><b>Elicit</b> – रिसर्च AI</li>
+<li><b>Eightify</b> – YouTube वीडियो सार</li>
+<li><b>Endel</b> – फोकस म्यूजिक AI</li>
+</ul>
+
+<h2>🔤 F</h2>
+<ul>
+<li><b>Fireflies.ai</b> – मीटिंग नोट्स</li>
+<li><b>Fliki</b> – टेक्स्ट से वीडियो</li>
+<li><b>Fotor AI</b> – फोटो एडिट AI</li>
+<li><b>Figma AI</b> – UI/UX डिजाइन AI</li>
+</ul>
+
+</div>
+
+<footer>
+© 2026 • AI Tools Website • Built for Growth 🚀
+</footer>
+
+<script>
+document.getElementById("searchBox").addEventListener("keyup", function(){
+  let value = this.value.toLowerCase();
+  document.querySelectorAll(".data tr").forEach(row=>{
+    row.style.display = row.innerText.toLowerCase().includes(value) ? "" : "none";
+  });
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Tools A–Z | Free AI Directory</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --bg: #f9fafb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: #fff;
+      padding: 30px 15px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    header p {
+      margin-top: 8px;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .search-box {
+      margin-bottom: 20px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      outline: none;
+    }
+
+    h2 {
+      margin-top: 40px;
+      border-left: 6px solid var(--primary);
+      padding-left: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    }
+
+    th, td {
+      padding: 14px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    th {
+      background: #eef2ff;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background: #f1f5f9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      th {
+        display: none;
+      }
+      td {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🤖 AI Tools A–Z Directory</h1>
+  <p>Free • Powerful • Future-Ready AI Tools List</p>
+</header>
+
+<div class="container">
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="🔍 AI Tool खोजो...">
+  </div>
+
+  <!-- A - C -->
+  <h2>🔤 A – C</h2>
+  <table class="ai-table">
+    <thead>
+      <tr>
+        <th>Tool Name</th>
+        <th>Category</th>
+        <th>Details (Hindi)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Adobe Firefly</td><td>AI Image & Design</td><td>AI इमेज और डिजाइन क्रिएशन</td></tr>
+      <tr><td>AutoGPT</td><td>Autonomous Agent</td><td>खुद से काम करने वाला AI</td></tr>
+      <tr><td>AssemblyAI</td><td>Speech to Text</td><td>स्पीच को टेक्स्ट में बदलना</td></tr>
+      <tr><td>AIVA</td><td>Music Generator</td><td>AI म्यूजिक जनरेटर</td></tr>
+      <tr><td>Alethea AI</td><td>Animated Avatar</td><td>एनिमेटेड AI अवतार</td></tr>
+      <tr><td>Answerly AI</td><td>Q&A AI</td><td>प्रश्न-उत्तर AI</td></tr>
+      <tr><td>Artbreeder</td><td>Image Creation</td><td>फेस और इमेज क्रिएशन</td></tr>
+      <tr><td>AI Dungeon</td><td>Story Gaming</td><td>AI स्टोरी गेम</td></tr>
+      <tr><td>Astria</td><td>Text to Image</td><td>हाई-क्वालिटी AI इमेज</td></tr>
+      <tr><td>Bard / Gemini</td><td>Chatbot</td><td>Google AI चैटबोट</td></tr>
+      <tr><td>BlueWillow</td><td>Image Generator</td><td>AI इमेज जनरेटर</td></tr>
+      <tr><td>Beautiful.ai</td><td>Presentation</td><td>AI प्रेज़ेंटेशन टूल</td></tr>
+      <tr><td>Boomy</td><td>Music Creation</td><td>AI म्यूजिक बनाना</td></tr>
+      <tr><td>BrainPod AI</td><td>Content Creator</td><td>AI कंटेंट जनरेशन</td></tr>
+      <tr><td>ChatGPT</td><td>Text & Code</td><td>टेक्स्ट, कोड, आइडिया</td></tr>
+      <tr><td>Canva AI</td><td>Design</td><td>डिज़ाइन + इमेज + टेक्स्ट</td></tr>
+      <tr><td>Copilot</td><td>Coding</td><td>AI कोडिंग असिस्टेंट</td></tr>
+      <tr><td>CapCut AI</td><td>Video Editing</td><td>AI वीडियो एडिटिंग</td></tr>
+      <tr><td>Character.ai</td><td>AI Characters</td><td>AI कैरेक्टर चैट</td></tr>
+    </tbody>
+  </table>
+
+  <!-- D -->
+  <h2>🔤 D</h2>
+  <table class="ai-table">
+    <tbody>
+      <tr><td>DALL·E</td><td>Image Generator</td><td>टेक्स्ट से AI इमेज</td></tr>
+      <tr><td>Descript</td><td>Audio & Video</td><td>वीडियो/ऑडियो एडिटिंग</td></tr>
+      <tr><td>Durable AI</td><td>Website Builder</td><td>मिनटों में वेबसाइट</td></tr>
+      <tr><td>DeepL Write</td><td>Writing AI</td><td>इंग्लिश सुधार AI</td></tr>
+    </tbody>
+  </table>
+
+  <!-- E -->
+  <h2>🔤 E</h2>
+  <table class="ai-table">
+    <tbody>
+      <tr><td>ElevenLabs</td><td>Voice AI</td><td>रियलिस्टिक AI आवाज</td></tr>
+      <tr><td>Elicit</td><td>Research AI</td><td>रिसर्च और समरी</td></tr>
+      <tr><td>Eightify</td><td>YouTube AI</td><td>वीडियो सार</td></tr>
+      <tr><td>Endel</td><td>Music AI</td><td>फोकस/रिलैक्स म्यूजिक</td></tr>
+    </tbody>
+  </table>
+
+  <!-- F -->
+  <h2>🔤 F</h2>
+  <table class="ai-table">
+    <tbody>
+      <tr><td>Fireflies.ai</td><td>Meeting AI</td><td>मीटिंग नोट्स</td></tr>
+      <tr><td>Fliki</td><td>Text to Video</td><td>टेक्स्ट से वीडियो</td></tr>
+      <tr><td>Fotor AI</td><td>Photo Editing</td><td>AI फोटो एडिट</td></tr>
+      <tr><td>Figma AI</td><td>UI/UX</td><td>डिज़ाइन AI प्लगइन</td></tr>
+    </tbody>
+  </table>
+
+</div>
+
+<footer>
+  © 2026 • AI Tools Directory • Built with ❤️ & Logic
+</footer>
+
+<script>
+  const searchInput = document.getElementById("searchInput");
+
+  searchInput.addEventListener("keyup", function () {
+    const value = this.value.toLowerCase();
+    document.querySelectorAll("table tbody tr").forEach(row => {
+      row.style.display = row.innerText.toLowerCase().includes(value)
+        ? ""
+        : "none";
+    });
+  });
+</script>
+
+</body>
+</html>index.html
